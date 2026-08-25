@@ -368,6 +368,15 @@ section{
     font-size:2.5rem;
     margin-bottom:50px;
 }
+.section-title span{
+    font-family: "Caveat", cursive;
+    font-style:italic;
+    /* font-weight:500; */
+    font-size: 2.625rem;
+    margin-bottom: 0;
+    margin-left: 1rem;
+    color:#2563eb;
+}
 #about{
      background-image: url("assets/images/portfoli-about-bg.webp");
 }
@@ -443,8 +452,41 @@ section{
 .project-content h3{
     margin-bottom:10px;
 }
+.project-content p{
+    display:block;
+    color:black;
+    text-decoration:none;
+    font-size:1rem;
+    width:300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 .project:hover{
      border:2px solid #38bdf8;
+}
+.project-view{
+    margin-left: 30px;
+    margin-top:30px;
+    margin-bottom: 30px;
+}
+
+.project-view a{
+    text-decoration: none;
+    padding:6px 12px;
+    color:#47b5ec;
+    border:1px solid #47b5ec;
+    background-color:rgba(255, 255, 255, 255);
+    text-align:center;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.project-view a:hover{
+    transform:translateY(-5px);
+    background-color: #47b5ec;
+    color:rgba(255, 255, 255, 255);
+    
 }
 
 /* Contact */
@@ -850,7 +892,7 @@ HTML, CSS, JavaScript and modern web technologies and help people finding insigh
 </p>-->
 
 
-<a href="assets/resume.pdf"  class="btn">Resume<i class="bi bi-download  ms-6"></i></a>
+<div><a href="assets/resume.pdf" target="_blank" class="btn">Resume<i class="bi bi-download  ms-6"></i></a></div>
 <div class="social-icons">
     <a href="https://www.linkedin.com/in/vandhana-dileep-a21911412/" target="_blank" class="linkedin">
         <i class="fab fa-linkedin-in"></i>
@@ -871,8 +913,12 @@ HTML, CSS, JavaScript and modern web technologies and help people finding insigh
 
 <!-- About -->
 <section id="about">
-<div><h2 class="section-title">About </h2><span class="sub-title">Me</span></div>
-
+<!-- <div><h2 class="section-title">About </h2>
+    <span class="sub-title">Me</span>
+</div> -->
+<h1 class="section-title">
+About<span> Me</span>
+</h1>
 <div class="about">
 <p>
 I am a Full-Stack Developer and Data Analyst with a passion for transforming raw data into actionable insights and developing scalable, user-focused web applications. By combining intuitive front-end design, robust back-end development, and data-driven intelligence, I create innovative digital solutions that empower businesses to grow, optimize performance, and make smarter decisions.
@@ -882,8 +928,10 @@ I am a Full-Stack Developer and Data Analyst with a passion for transforming raw
 
 <!-- Skills -->
 <section id="skills">
-<h2 class="section-title">Skills</h2>
-
+<!-- <h2 class="section-title">Skills</h2> -->
+<h1 class="section-title">
+Key<span> Skills</span>
+</h1>
 <div class="skills-grid container">
 <div class="skill">HTML5</div>
 <div class="skill">CSS3</div>
@@ -901,15 +949,20 @@ I am a Full-Stack Developer and Data Analyst with a passion for transforming raw
 
 <!-- Projects -->
 <section id="projects">
-<h2 class="section-title">Projects</h2>
-
+<!-- <h2 class="section-title">Projects</h2> -->
+<h1 class="section-title">
+My<span> Projects</span>
+</h1>
 <div class="projects-grid container">
 
 <div class="project">
 <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000" alt="">
 <div class="project-content">
 <h3>E-Commerce Website</h3>
-<p>Responsive online shopping platform.</p>
+<p>Responsive online shopping platform.ggghjghghjghjghjghjghjghjghjghjgjhghjghjghjghjghjghjghghjghjghjghjghj</p>
+</div>
+<div class="project-view">
+    <a href="#" >See My Work</a>
 </div>
 </div>
 
@@ -919,6 +972,9 @@ I am a Full-Stack Developer and Data Analyst with a passion for transforming raw
 <h3>Portfolio Website</h3>
 <p>Modern personal portfolio design.</p>
 </div>
+<div class="project-view">
+    <a href="#" >See My Work</a>
+</div>
 </div>
 
 <div class="project">
@@ -927,14 +983,19 @@ I am a Full-Stack Developer and Data Analyst with a passion for transforming raw
 <h3>Dashboard UI</h3>
 <p>Interactive admin dashboard interface.</p>
 </div>
+<div class="project-view">
+    <a href="#" >See My Work</a>
+</div>
 </div>
 
 </div>
 </section><div style="background-color: #4895e2;">&nbsp;    </div>
 
-<!-- Contact 
-<section id="contact">
-<h2 class="section-title">Contact Me</h2>
+<!-- Contact -->
+<section id="experience">
+<h1 class="section-title">
+My<span> Experiences</span>
+</h1>
 
 <div class="contact">
 <p>Email: yourmail@example.com</p>
@@ -947,14 +1008,7 @@ I am a Full-Stack Developer and Data Analyst with a passion for transforming raw
 </div>
 </section>
 
-<footer>
-    <div class="socials">
-        <a href="https://wa.me/919846722960" target="_blank""><span class="fa fa-whatsapp"></span></a>
-        <a href="#"><span class="fa fa-github"></span></a>
-        <a href="#"><span class="fa fa-linkedin"></span></a>
-    </div>
-    <p>© 2026 My Portfolio. All Rights Reserved.</p>
-</footer>-->
+
 <!-- CONTACT SECTION -->
 
 <div id="contact" class="contact-wrapper">
@@ -1050,11 +1104,11 @@ Resume
 </footer>
 
 <script>
-function toggleMenu(){
-document.getElementById("navLinks").classList.toggle("active");
-}
-// Get the button
-let mybutton = document.getElementById("myBtn");
+// function toggleMenu(){
+// document.getElementById("navLinks").classList.toggle("active");
+// }
+// // Get the button
+// let mybutton = document.getElementById("myBtn");
 
 // When the user scrolls down 20px from the top of the document, show the button
 window.onscroll = function() {scrollFunction()};
