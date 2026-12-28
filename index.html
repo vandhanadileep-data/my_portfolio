@@ -1,1131 +1,506 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> My Portfolio </title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#ffffff;
-    color:#080808;
-    font-family: "Manrope", sans-serif;
-}
-
-.container{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-}
-/* goto top */
-#myBtn {
-  display: none;
-  position: fixed;
-  bottom: 20px;
-  right: 30px;
-  z-index: 99;
-  font-size: 18px;
-  border: none;
-  outline: none;
-  background-color: #60a5fa;
-  color: white;
-  cursor: pointer;
-  padding: 15px;
-  border-radius: 4px;
-}
-
-#myBtn:hover {
-  background-color: #555;
-}
-/* Navbar 
-
-nav{
-    position:fixed;
-    width:100%;
-    top:0;
-    left:auto;
-    background:#ffffff;
-    backdrop-filter:blur(10px);
-    z-index:1000;
-}
-
-.nav-container{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 5%;
-}
-
-.logo{
-    font-size:1.8rem;
-    font-weight:700;
-    color:#38bdf8;
-    text-decoration: none;
-    
-}
-
-.nav-links{
-    display:flex;
-    gap:30px;
-    list-style:none;
-}
-
-.nav-links a{
-    color:rgb(15, 15, 15);
-    text-decoration:none;
-    transition:.3s;
-    font-size:23px;
-}
-
-.nav-links a:hover{
-    color:#1abe4b;
-}*/
-/* Invisible hover area 
-.hover-zone{
-    position:fixed;
-    left:0;
-    top:0;
-    width:20px;
-    height:100vh;
-    z-index:1000;
-}
-.menu-tab{
-    width:50px;
-    height:70px;
-    background:linear-gradient(135deg,#38bdf8,#0ea5e9);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-
-    clip-path:polygon(
-        0 0,
-        100% 12%,
-        100% 88%,
-        0 100%
-    );
-
-    box-shadow:0 0 25px rgba(56,189,248,.5);
-    transition:all .3s ease;
-}
-
-.menu-tab:hover{
-    width:75px;
-    box-shadow:0 0 35px rgba(56,189,248,.8);
-}
-
-.menu-tab i{
-    font-size:26px;
-    color:#fff;
-}
-
-.menu-tab span{
-    writing-mode:vertical-rl;
-    transform:rotate(180deg);
-    letter-spacing:3px;
-    font-size:12px;
-    font-weight:600;
-    color:#fff;
-}
-*/
-/* Sidebar */
-/*.sidebar{
-    position:fixed;
-    left:-240px;
-    top:50%;
-    transform:translateY(-50%);
-    width:240px;
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.15);
-    border-radius:0 20px 20px 0;
-    padding:25px 15px;
-    transition:all 0.4s ease;
-    z-index:999;
-    box-shadow:0 8px 30px rgba(0,0,0,0.3);
-}
-
-/* Show sidebar on hover */
-/*.hover-zone:hover + .sidebar,
-.sidebar:hover{
-    left:0;
-}
-*/
-/* side bar*/
-/* Sidebar*/ 
-.sidebar{
-    position:fixed;
-    left:10px;
-    top:50%;
-    transform:translateY(-50%);
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-    z-index:100;
-}
-
-.sidebar a{
-    width:45px;
-    height:45px;
-    background:#fff;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-decoration:none;
-    color:#5b5bff;
-    box-shadow:0 5px 15px rgba(0,0,0,.1);
-    transition:.3s;
-}
-
-.sidebar a:hover{
-    transform:scale(1.1);
-    color:#ffffff;
-    background-color: #5b5bff;
-    
-}
-
-/*.logo{
-    text-align:center;
-    font-size:24px;
-    font-weight:600;
-    color:#38bdf8;
-    margin-bottom:25px;
-}*/
-
-.nav-links{
-    list-style:none;
-}
-
-.nav-links li{
-    margin:10px 0;
-}
-
-.nav-links a{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    text-decoration:none;
-    color:#242a31;
-    padding:14px;
-    border-radius:12px;
-    transition:0.3s;
-}
-
-.nav-links a:hover{
-    background:rgba(56,189,248,0.15);
-    color:#38bdf8;
-    transform:translateX(8px);
-}
-
-.nav-links i{
-    font-size:18px;
-}
-/* Hero */
-
-.hero{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:100px 10%;
-}
-
-.hero-content{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:50px;
-    width:100%;
-    max-width:1200px;
-}
-
-.hero-text h1{
-    font-size:4rem;
-    margin-bottom:10px;
-}
-
-.hero-text span{
-    color:#000000;
-    font-weight: 600 !important;
-    font-size: 3.5rem !important;
-    margin-bottom: 1.125rem !important;
-}
-
-.hero-text h2{
-    color:#38bdf8;
-    font-weight:400;
-    font-size: 2rem !important;
-   /* padding-left: 1.875rem !important;*/
-    margin-bottom:20px;
-}
-.hero-text h5{
-    font-family: "Caveat", cursive;
-    font-style:italic;
-    color: #101112 !important;
-    font-size: 2.5rem !important;
-    margin-bottom: .5rem !important;
-}
-
-.hero-text p{
-    max-width:550px;
-    color:#cbd5e1;
-    margin-bottom:30px;
-}
-
-.btn{
-    display:inline-block;
-    padding:12px 30px;
-    background:#38bdf8;
-    color:white;
-    text-decoration:none;
-    border-radius:10px;
-    transition:.3s;
-}
-.btn i{
-    font-size:12px;
-    color:#ffffff"
-}
-.btn:hover{
-    transform:translateY(-3px);
-    background:white;
-    color:#38bdf8;
-    border:2px solid #38bdf8;
-}
-
-/* Social Icons Container */
-.social-icons{
-    padding-top:80px;
-    transform:translateY(-50%);
-    display:flex;
-    gap:15px;
-}
-.social-icons a{
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-decoration:none;
-    color:white;
-    font-size:18px;
-    transition:0.3s;
-}
-.linkedin{
-    background:#0077b5;
-}
-
-.github{
-    background:#6cc644;
-}
-
-.social-icons a:hover{
-    transform:scale(1.15);
-}
-.linkedin:hover{
-    background:#ffffff;
-    color:#0077b5
-}
-.github:hover{
-    background:#ffffff;
-    color:#6cc644;
-}
-    
-.hero-img img{
-    width:500px;
-    height:500px;
-    object-fit:cover;
-    border-radius:50%;
-    border:5px solid #47b5ec;
-}
-
-/* Sections */
-
-section{
-    padding:100px 5%;
-   
-}
-
-.section-title{
-    text-align:center;
-    font-size:2.5rem;
-    margin-bottom:50px;
-}
-.section-title span{
-    font-family: "Caveat", cursive;
-    font-style:italic;
-    font-weight:500;
-    font-size: 2.625rem;
-    margin-bottom: 0;
-    margin-left: 1rem;
-    color:#2563eb;
-}
-#about{
-     background-image: url("assets/images/portfoli-about-bg.webp");
-}
-.about{
-    text-align:left;
-    max-width: 100%;
-    width:100%;
-    margin:auto;
-    color:#000000;
-    font-size: 1.125rem ;
-    font-weight: 500;
-    line-height: 1.6;
-}
-.sub-title{
-    font-size: 2.625rem;
-    color: #3b82f6;
-    font-family: "Caveat", cursive;
-    margin-bottom: 0;
-    margin-left: 1rem;
-}
-
-/* Skills */
-
-.skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:20px;
-}
-
-.skill{
-    background-color: rgba(59, 130, 246, .1);
-    padding:25px;
-    text-align:center;
-    border-radius:15px;
-    transition:.3s;
-    color:#47b5ec;
-}
-
-.skill:hover{
-    transform:translateY(-5px);
-    background-color: rgba(255, 255, 255, 255);
-    color:#070707;
-    border:2px solid #101112;
-}
-
-/* Projects */
-
-#projects {
-    background-color: rgba(235, 235, 239, .5);
-}
-.projects-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:25px;
-}
-
-.project{
-    background:#ffffff;
-    border-radius:15px;
-    overflow:hidden;
-}
-
-.project img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-}
-
-.project-content{
-    padding:20px;
-}
-
-.project-content h3{
-    margin-bottom:10px;
-}
-.project-content p{
-    display:block;
-    color:black;
-    text-decoration:none;
-    font-size:1rem;
-    width:300px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.project:hover{
-     border:2px solid #38bdf8;
-}
-.project-view{
-    margin-left: 30px;
-    margin-top:30px;
-    margin-bottom: 30px;
-}
-
-.project-view a{
-    text-decoration: none;
-    padding:6px 12px;
-    color:#47b5ec;
-    border:1px solid #47b5ec;
-    background-color:rgba(255, 255, 255, 255);
-    text-align:center;
-    border-radius:10px;
-    transition:.3s;
-}
-
-.project-view a:hover{
-    transform:translateY(-5px);
-    background-color: #47b5ec;
-    color:rgba(255, 255, 255, 255);
-    
-}
-
-/* Contact */
-
-/*.contact{
-    text-align:center;
-}
-
-.contact p{
-    margin-bottom:20px;
-}
-
-.socials{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-}
-
-.socials a{
-    color:#38bdf8;
-    text-decoration:none;
-    font-size:1.1rem;
-}*/
-
-/* Footer */
-
-/*footer{
-    text-align:center;
-    padding:20px;
-    color:#000000;
-    font-size: 1.5rem !important;
-    font-family:  "Manrope", sans-serif;
-    /*background:#020617;
-    background-image: url(assets/images/footer-bg1.webp);
-}*/
-.contact-wrapper{
-    width:85%;
-    margin:80px auto -70px;
-    position:relative;
-    z-index:5;
-}
-
-.contact-section{
-    padding:80px 40px 60px;
-    border-radius:25px;
-
-    background:
-    linear-gradient(
-    rgba(70,60,255,.85),
-    rgba(110,25,180,.85)),
-    url("https://images.unsplash.com/photo-1521791136064-7986c2920216");
-
-    background-size:cover;
-    background-position:center;
-}
-
-.contact-title{
-    text-align:center;
-    font-size:3.5rem;
-    margin-bottom:80px;
-    font-weight:700;
-    color:#ffffff;
-}
-
-.contact-title span{
-    font-family: "Caveat", cursive;
-    font-style:italic;
-    font-weight:500;
-}
-
-.contact-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-}
-
-.contact-card{
-    position:relative;
-    border:1px dashed rgba(255,255,255,.8);
-    border-radius:18px;
-    padding:55px 20px 25px;
-    text-align:center;
-    transition:.4s;
-}
-
-.contact-card:hover{
-    transform:translateY(-8px);
-    background:rgba(255,255,255,.08);
-}
-
-.contact-icon{
-    position:absolute;
-    top:-40px;
-    left:50%;
-    transform:translateX(-50%);
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    background:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:34px;
-    color:#4f46e5;
-}
-
-.contact-card h3{
-    color:white;
-    font-size:1.5rem;
-    margin-bottom:10px;
-    text-align: left;
-}
-
-.contact-card p,
-.contact-card a{
-    display:block;
-    color:white;
-    text-decoration:none;
-    font-size:1rem;
-    width:200px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.contact-card a:hover{
-    color:#47b5ec;
-}
-
-/* ================= FOOTER ================= */
-
-.footer{
-    position:relative;
-
-    background:
-    linear-gradient(rgba(10,10,30,.88),
-    rgba(10,10,30,.88)),
-    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72");
-
-    background-size:cover;
-    background-position:center;
-
-    padding-top:120px;
-}
-
-.footer-content{
-    width:85%;
-    margin:auto;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding-bottom:50px;
-}
-
-.footer-left h1{
-    font-size:2rem;
-    margin-bottom:10px;
-    color:#ffffff;
-}
-
-.footer-left p{
-    font-size:1.2 rem;
-    color:#ffffff;
-}
-
-.footer-right{
-    text-align:center;
-}
-
-.footer-right h2{
-    font-size:1.5rem;
-    margin-bottom:15px;
-    color:#ffffff;
-}
-
-.resume-btn{
-    background:#3b82f6;
-    color:white;
-    text-decoration:none;
-    padding:12px 25px;
-    border-radius:10px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    transition:.3s;
-}
-
-.resume-btn:hover{
-    background:#2563eb;
-    transform:translateY(-3px);
-}
-
-.footer-bottom{
-    border-top:1px solid rgba(255,255,255,.15);
-    padding:25px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-}
-
-.footer-bottom a{
-    color:#60a5fa;
-    text-decoration:none;
-}
-
-.footer-bottom a:hover{
-    color:white;
-}
-
-.footer-links{
-    display:flex;
-    gap:20px;
-}
-
-/* Mobile */
-
-.menu-btn{
-    display:none;
-    font-size:28px;
-    cursor:pointer;
-}
-
-.ms-6 {
-    margin-left: .375rem !important;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:1300px){
-
-.contact-grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:55px;}
-
-.footer-content{
-    flex-direction:column;
-    gap:40px;
-    text-align:center;
-}
-
-.footer-left h1{
-    font-size:3rem;
-}
-.contact-card p,
-.contact-card a{
-    
-    width:300px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.sidebar{
-    left: auto;
-    right: -7px;
-}
-}
-
-@media(max-width:992px){
-
-     .menu-tab{
-        width:55px;
-        height:120px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vandhana Dileep — Data Analyst</title>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F3',
+            'ivory-dark': '#F2EFE6',
+            forest: '#1B3B2B',
+            'forest-dark': '#163024',
+            gold: '#B89648',
+            'gold-light': '#C5A059',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-ivory text-slate-800 font-sans antialiased selection:bg-forest selection:text-ivory">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark -->
+        <a href="#top" class="font-serif text-xl sm:text-2xl font-semibold text-forest tracking-tight flex items-center gap-1.5">
+          Vandhana Dileep
+          <span class="w-1.5 h-1.5 rounded-full bg-gold inline-block mt-2"></span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest/80">
+          <a href="#about" class="hover:text-gold transition-colors">About</a>
+          <a href="#what-i-do" class="hover:text-gold transition-colors">What I Do</a>
+          <a href="#experience" class="hover:text-gold transition-colors">Experience</a>
+          <a href="#work" class="hover:text-gold transition-colors">Selected Work</a>
+          <a href="#contact" class="px-4 py-2 rounded-full bg-forest text-ivory hover:bg-forest-dark transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-forest hover:bg-forest/5 transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-forest/10 px-5 py-4 space-y-2 shadow-lg">
+      <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg text-forest font-medium hover:bg-ivory-dark transition-colors">About</a>
+      <a href="#what-i-do" class="mobile-link block py-2.5 px-3 rounded-lg text-forest font-medium hover:bg-ivory-dark transition-colors">What I Do</a>
+      <a href="#experience" class="mobile-link block py-2.5 px-3 rounded-lg text-forest font-medium hover:bg-ivory-dark transition-colors">Experience</a>
+      <a href="#work" class="mobile-link block py-2.5 px-3 rounded-lg text-forest font-medium hover:bg-ivory-dark transition-colors">Selected Work</a>
+      <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg bg-forest text-ivory text-center font-medium mt-2">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="py-16 sm:py-24 lg:py-28 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Data Analyst</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-forest leading-[1.1] tracking-tight">
+            Vandhana Dileep
+          </h1>
+
+          <p class="text-lg sm:text-xl text-forest/80 font-medium">
+            Data Analyst
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Detail-oriented Data Analyst with hands-on experience in SQL, Python, Microsoft Excel, Power BI, and Tableau. Bringing a strong foundation in database management (MySQL, PostgreSQL) and backend logic from previous software development roles to deliver efficient data extraction, cleaning, modeling, and interactive reporting.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-forest text-ivory text-sm font-medium hover:bg-forest-dark transition-colors shadow-sm">
+              Get in touch
+            </a>
+            <a href="#work" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-forest/25 text-forest text-sm font-medium hover:border-gold hover:text-gold transition-colors">
+              View Selected Work
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Portrait Photo -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <!-- Decorative offset gold frame -->
+            <div class="hidden sm:block absolute -inset-3 translate-x-2 translate-y-2 rounded-t-[140px] rounded-b-2xl border border-gold/50 pointer-events-none"></div>
+
+            <!-- Portrait image -->
+            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-t-[140px] rounded-b-2xl border border-forest/15 shadow-lg bg-ivory-dark">
+              <img
+                src="data:image/webp;base64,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"
+                alt="Vandhana Dileep - Data Analyst"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Numbers Strip -->
+    <section class="bg-forest text-ivory py-12 sm:py-14 px-5 sm:px-8 border-y border-gold/30">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-gold/30">
+        <div class="text-center px-4">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold-light">3</div>
+          <div class="text-sm font-medium mt-1.5 text-ivory">Technical Roles</div>
+          <div class="text-xs text-ivory/70 mt-1">Data Analyst, PHP &amp; Odoo Python Traineeships</div>
+        </div>
+        <div class="text-center px-4">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold-light">5+</div>
+          <div class="text-sm font-medium mt-1.5 text-ivory">Core Analytics Tools</div>
+          <div class="text-xs text-ivory/70 mt-1">SQL, Python, Excel, Power BI, Tableau</div>
+        </div>
+        <div class="text-center px-4">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold-light">2</div>
+          <div class="text-sm font-medium mt-1.5 text-ivory">Relational Databases</div>
+          <div class="text-xs text-ivory/70 mt-1">MySQL &amp; PostgreSQL</div>
+        </div>
+        <div class="text-center px-4">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold-light">2</div>
+          <div class="text-sm font-medium mt-1.5 text-ivory">Languages</div>
+          <div class="text-xs text-ivory/70 mt-1">English &amp; Malayalam</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Profile</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2">About</h2>
+          <div class="w-12 h-[2px] bg-gold mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <!-- Left: Professional Summary -->
+          <div class="lg:col-span-6 space-y-5">
+            <h3 class="font-serif text-xl text-forest font-medium">Professional Summary</h3>
+            <p class="text-slate-600 leading-relaxed">
+              Detail-oriented Data Analyst with hands-on experience in SQL, Python, Microsoft Excel, Power BI, and Tableau. Brings a strong foundation in database management (MySQL, PostgreSQL) and backend logic from previous software development roles, enabling efficient data extraction, cleaning, modeling, and automated reporting.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              Proven ability to translate complex datasets into interactive dashboards and actionable business insights.
+            </p>
+          </div>
+
+          <!-- Right: Education & Languages -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-ivory-dark rounded-2xl p-6 sm:p-7 border border-forest/10">
+              <h3 class="font-serif text-xl text-forest font-medium mb-4">Education</h3>
+              <ul class="space-y-4">
+                <li class="border-l-2 border-gold pl-4">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="font-semibold text-forest text-sm sm:text-base">B.Sc. Computer Science</span>
+                    <span class="text-xs font-medium text-gold">2017–2020</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-0.5">N.M.S.M Government College, Kalpetta, Wayanad (University of Calicut)</p>
+                </li>
+                <li class="border-l-2 border-gold pl-4">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="font-semibold text-forest text-sm sm:text-base">Diploma in Computer Engineering</span>
+                    <span class="text-xs font-medium text-gold">2014–2017</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-0.5">Govt. Polytechnic College, Meppadi, Wayanad (Technical Education)</p>
+                </li>
+              </ul>
+            </div>
+
+            <!--<div class="bg-ivory-dark rounded-2xl p-6 sm:p-7 border border-forest/10">
+              <h3 class="font-serif text-xl text-forest font-medium mb-3">Languages</h3>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-1.5 rounded-full bg-ivory border border-forest/15 text-sm font-medium text-forest">English</span>
+                <span class="px-4 py-1.5 rounded-full bg-ivory border border-forest/15 text-sm font-medium text-forest">Malayalam</span>
+              </div>
+            </div>-->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do Section -->
+    <section id="what-i-do" class="py-20 sm:py-24 px-5 sm:px-8 bg-ivory-dark/70 border-y border-forest/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Capabilities</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2">What I Do</h2>
+          <div class="w-12 h-[2px] bg-gold mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Card 1 -->
+          <div class="bg-ivory rounded-2xl p-6 sm:p-8 border border-forest/10 border-t-4 border-t-gold shadow-sm">
+            <h3 class="font-serif text-xl text-forest font-semibold">Data Visualization &amp; BI</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mt-2.5">
+              Designing interactive dashboards, KPI tracking, and structured reporting workflows.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Power BI</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">DAX</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Power Query</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Tableau</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Microsoft Excel</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Pivot Tables</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">XLOOKUP</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Macros</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Data Cleaning</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-ivory rounded-2xl p-6 sm:p-8 border border-forest/10 border-t-4 border-t-gold shadow-sm">
+            <h3 class="font-serif text-xl text-forest font-semibold">Programming &amp; Scripting</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mt-2.5">
+              Cleaning, transforming, and validating datasets and building automated analytical workflows.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Python</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Pandas</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">NumPy</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-ivory rounded-2xl p-6 sm:p-8 border border-forest/10 border-t-4 border-t-gold shadow-sm">
+            <h3 class="font-serif text-xl text-forest font-semibold">Databases &amp; Modeling</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mt-2.5">
+              Writing optimized queries, managing relational schemas, and supporting ETL workflows.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">MySQL</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">PostgreSQL</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Relational Data Modeling</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">ETL Concepts</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-ivory rounded-2xl p-6 sm:p-8 border border-forest/10 border-t-4 border-t-gold shadow-sm">
+            <h3 class="font-serif text-xl text-forest font-semibold">Tools &amp; Platforms</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mt-2.5">
+              Version control, cross-platform development environments, and technical documentation.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Git</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Linux</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">Windows</span>
+              <span class="px-3 py-1 rounded-full bg-forest/5 border border-forest/10 text-xs font-medium text-forest">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="experience" class="py-20 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-14">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Career Path</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2">Experience</h2>
+          <div class="w-12 h-[2px] bg-gold mt-4"></div>
+        </div>
+
+        <div class="relative border-l-2 border-forest/25 ml-2.5 sm:ml-4 space-y-12">
+          <!-- Role 1 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-ivory"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest">Data Analyst Intern</h3>
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold bg-gold/10 px-3 py-1 rounded-full">May 2026 – Present</span>
+            </div>
+            <p class="text-sm font-medium text-forest/75 mt-1">Techolas Technologies Pvt Ltd &middot; Calicut</p>
+            <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-600 list-disc list-inside leading-relaxed">
+              <li>Clean, transform, and validate raw datasets using Excel, SQL, and Python to ensure high data accuracy for reporting.</li>
+              <li>Design and build interactive dashboards in Power BI and Tableau to track key performance indicators (KPIs) and business trends.</li>
+              <li>Perform exploratory data analysis (EDA) to uncover patterns, anomalies, and actionable insights for internal stakeholders.</li>
+              <li>Write optimized SQL queries to extract and aggregate data across relational database tables.</li>
+            </ul>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-ivory"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest">PHP Trainee</h3>
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold bg-gold/10 px-3 py-1 rounded-full">Aug 2022 – Mar 2023</span>
+            </div>
+            <p class="text-sm font-medium text-forest/75 mt-1">Muble Solutions Pvt Ltd &middot; Kochi</p>
+            <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-600 list-disc list-inside leading-relaxed">
+              <li>Managed and queried relational databases (MySQL) to support dynamic application reporting and client data workflows.</li>
+              <li>Analysed client business requirements to customize data-driven web modules, improving operational tracking.</li>
+              <li>Troubleshot data integrity issues, maintained version-controlled repositories via Git, and authored structured technical documentation.</li>
+            </ul>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-ivory"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest">Odoo Python Developer Trainee</h3>
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold bg-gold/10 px-3 py-1 rounded-full">Mar 2022 – Aug 2022</span>
+            </div>
+            <p class="text-sm font-medium text-forest/75 mt-1">Cybrosys Technologies Pvt Ltd &middot; Calicut</p>
+            <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-600 list-disc list-inside leading-relaxed">
+              <li>Developed and customized ERP modules in Python, working directly with backend PostgreSQL databases and business logic.</li>
+              <li>Analysed system workflows and resolved data-processing bottlenecks across sales, inventory, and accounting modules.</li>
+              <li>Documented database schemas, module logic, and user workflows for cross-functional teams.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work" class="py-20 sm:py-24 px-5 sm:px-8 bg-ivory-dark/70 border-t border-forest/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Anonymised Examples</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2">Selected Work</h2>
+          <div class="w-12 h-[2px] bg-gold mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Work Card 1 -->
+          <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-forest/10 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold bg-gold/10 px-3 py-1 rounded-full">
+                Database &amp; Analytics
+              </span>
+              <h3 class="font-serif text-xl font-semibold text-forest mt-4">
+                Inventory Management &amp; Stock Analytics System
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                Maintained and customized a database-driven inventory tracking system to monitor stock levels, movement trends, and order fulfilment. Streamlined stock reporting workflows and resolved data discrepancies to support accurate inventory operations.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-5">
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">MySQL</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">SQL</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Python / PHP</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Excel</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-forest/10 text-xs font-medium text-gold">
+              [edit] Add repository or live demo link
+            </div>
+          </article>
+
+          <!-- Work Card 2 -->
+          <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-forest/10 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold bg-gold/10 px-3 py-1 rounded-full">
+                Business Intelligence (Anonymised Internal Project)
+              </span>
+              <h3 class="font-serif text-xl font-semibold text-forest mt-4">
+                Interactive KPI &amp; Business Trends Dashboard
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                Cleaned, transformed, and validated raw relational datasets to design interactive dashboards tracking key performance indicators (KPIs) and business trends for internal stakeholders.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-5">
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Power BI</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Tableau</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Excel</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">SQL</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-forest/10 text-xs font-medium text-gold">
+              [edit] Add anonymised screenshot or case study link
+            </div>
+          </article>
+
+          <!-- Work Card 3 -->
+          <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-forest/10 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold bg-gold/10 px-3 py-1 rounded-full">
+                Backend &amp; Data Modeling (Anonymised ERP Modules)
+              </span>
+              <h3 class="font-serif text-xl font-semibold text-forest mt-4">
+                ERP Data Workflow &amp; Schema Optimization
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                Customised ERP modules and resolved data-processing bottlenecks across sales, inventory, and accounting workflows while documenting database schemas and module logic for cross-functional teams.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-5">
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Python</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-full bg-forest/5 text-xs font-medium text-forest">Git</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-forest/10 text-xs font-medium text-gold">
+              [edit] Add technical write-up or diagram link
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact / Footer Section -->
+  <footer id="contact" class="bg-forest-dark text-ivory pt-20 pb-12 px-5 sm:px-8 border-t border-gold/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-ivory/10">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">Contact</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-2">Get in touch</h2>
+          <div class="w-12 h-[2px] bg-gold mt-4"></div>
+          <p class="text-sm sm:text-base text-ivory/75 mt-5 leading-relaxed">
+            Available for Data Analyst opportunities, reporting workflows, and database-driven analytics projects.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-forest rounded-xl p-5 border border-ivory/10">
+            <span class="text-xs uppercase tracking-wider text-gold-light">Email</span>
+            <a href="mailto:iam.vandhanadileep@gmail.com" class="block mt-1.5 text-sm sm:text-base font-medium text-ivory hover:text-gold-light transition-colors break-all">
+              iam.vandhanadileep@gmail.com
+            </a>
+          </div>
+          <div class="bg-forest rounded-xl p-5 border border-ivory/10">
+            <span class="text-xs uppercase tracking-wider text-gold-light">Phone</span>
+            <a href="tel:+919846722960" class="block mt-1.5 text-sm sm:text-base font-medium text-ivory hover:text-gold-light transition-colors">
+              +91 9846722960
+            </a>
+          </div>
+          <div class="bg-forest rounded-xl p-5 border border-ivory/10">
+            <span class="text-xs uppercase tracking-wider text-gold-light">LinkedIn</span>
+            <p class="mt-1.5 text-sm text-ivory/80"><a href="mailto:iam.vandhanadileep@gmail.com" class="block mt-1.5 text-sm sm:text-base font-medium text-ivory hover:text-gold-light transition-colors break-all">
+             https://www.linkedin.com/in/vandhanadileep/
+            </a></p>
+          </div>
+          <div class="bg-forest rounded-xl p-5 border border-ivory/10">
+            <span class="text-xs uppercase tracking-wider text-gold-light">GitHub</span>
+            <p class="mt-1.5 text-sm text-ivory/80"><a href="mailto:iam.vandhanadileep@gmail.com" class="block mt-1.5 text-sm sm:text-base font-medium text-ivory hover:text-gold-light transition-colors break-all">
+              https://github.com/vandhanadileep-data
+            </a></p>
+          </div>
+          <div class="bg-forest rounded-xl p-5 border border-ivory/10 sm:col-span-2">
+            <span class="text-xs uppercase tracking-wider text-gold-light">Portfolio</span>
+            <p class="mt-1.5 text-sm text-ivory/80"><a href="mailto:iam.vandhanadileep@gmail.com" class="block mt-1.5 text-sm sm:text-base font-medium text-ivory hover:text-gold-light transition-colors break-all">
+              https://vandhanadileep-data.github.io/my_portfolio/
+            </a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60">
+        <p>&copy; 2026 Vandhana Dileep.</p>
+        <a href="#top" class="hover:text-gold-light transition-colors">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Toggle Script -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
     }
 
-.hero-content{
-    flex-direction:column-reverse;
-    text-align:center;
-}
-
-.hero-text h1{
-    font-size:2.8rem;
-}
-
-.hero-img img{
-    width:500px;
-    height:500px;
-}
-
-.nav-links{
-    position:absolute;
-    top:80px;
-    left:-100%;
-    width:100%;
-    flex-direction:column;
-    background:#fbfcfd;
-    text-align:center;
-    padding:20px 0;
-    transition:.4s;
-    opacity:1;
-}
-
-.nav-links.active{
-    left:0;
-}
-
-.menu-btn{
-    display:block;
-    font-size:1rem ;
-    padding: 0.25rem 0.6rem;
-    border-radius: 0.25rem;
-    background-color: rgb(25, 204, 121);
-}
-.menu-btn:hover{
-    padding: 0.25rem 0.6rem;
-    font-size: 1rem;
-    border-radius: 0.25rem;
-    background-color: aqua;
-}
-.contact-title{
-    font-size:2.5rem;
-}
-
-/*.contact-grid{
-    grid-template-columns:1fr;
-    gap:55px;
-}
-
-.footer-left h1{
-    font-size:2 rem;
-}
-
-.footer-left p{
-    font-size:1 rem;
-}
-
-.footer-right h2{
-    font-size:1.5rem;
-}
-
-.footer-bottom{
-    flex-direction:column;
-    gap:15px;
-    text-align:center;
-}*/
-}
-
-
-</style>
-</head>
-<body>
-<button onclick="topFunction()" id="myBtn" title="Go to top"><i class='fas fa-angle-double-up'></i></button>
-
-<!--<nav>
-<div class="nav-container">
-<div class="logo"><a href="index.html" class="logo">My Portfolio</a></div>
-
-<ul class="nav-links" id="navLinks">
-<li><a href="#home"><i class="fa fa-home"></i></a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-<div class="menu-btn" id="btn"onclick="toggleMenu()">☰</div>
-</div>
-</nav>-->
-<!--<div class="hover-zone">
-    <div class="menu-tab">
-        <i class="bi bi-list"></i>
-       <span>MENU</span>
-    </div>
-    
-</div>
-
-<nav class="sidebar">
-    <div class="logo">Portfolio</div>
-
-    <ul class="nav-links">
-        <li><a href="#home"><i class="bi bi-house-door"></i> Home</a></li>
-        <li><a href="#about"><i class="bi bi-person"></i> About</a></li>
-        <li><a href="#skills"><i class="bi bi-lightning-charge"></i> Skills</a></li>
-        <li><a href="#projects"><i class="bi bi-folder"></i> Projects</a></li>
-        <li><a href="#experience"><i class="bi bi-briefcase"></i> Experience</a></li>
-        <li><a href="#certificates"><i class="bi bi-award"></i> Certificates</a></li>
-        <li><a href="#contact"><i class="bi bi-envelope"></i> Contact</a></li>
-    </ul>
-</nav>-->
-<!-- Sidebar -->
-<div class="sidebar">
-    <a href="#home"><i class="bi bi-house-door"></i> </a>
-    <a href="#about"><i class="bi bi-person"></i> </a>
-    <a href="#skills"><i class="bi bi-lightning-charge"></i> </a>
-    <a href="#projects"><i class="bi bi-folder"></i> </a>
-    <a href="#experience"><i class="bi bi-briefcase"></i> </a>
-    <a href="#certificates"><i class="bi bi-award"></i> </a>
-    <a href="#contact"><i class="bi bi-envelope"></i> </a>
-</div>
-
-<!-- Hero -->
-<section class="hero" id="home">
-<div class="hero-content">
-
-<div class="hero-text">
-<h5>Hello, I am </h5><span>Vandhana Dileep</span></h1>
-<h2>Web Developer</h2>
-
-<!--<p>
-I create modern, responsive and user-friendly websites using
-HTML, CSS, JavaScript and modern web technologies and help people finding insights through data.
-</p>-->
-
-
-<div><a href="assets/resume.pdf" target="_blank" class="btn">Resume<i class="bi bi-download  ms-6"></i></a></div>
-<div class="social-icons">
-    <a href="https://www.linkedin.com/in/vandhanadileep/" target="_blank" class="linkedin">
-        <i class="fab fa-linkedin-in"></i>
-    </a>
-
-    <a href="https://github.com/vandhanadileep-data" target="_blank" class="github">
-        <i class="fab fa-github"></i>
-    </a>
-</div>
-</div>
-
-<div class="hero-img">
-<img src="assets/images/profile.jpg" alt="Profile">
-</div>
-
-</div>
-</section>
-
-<!-- About -->
-<section id="about">
-<!-- <div><h2 class="section-title">About </h2>
-    <span class="sub-title">Me</span>
-</div> -->
-<h1 class="section-title">
-About<span> Me</span>
-</h1>
-<div class="about">
-<p>
-I am a Full-Stack Developer and Data Analyst with a passion for transforming raw data into actionable insights and developing scalable, user-focused web applications. By combining intuitive front-end design, robust back-end development, and data-driven intelligence, I create innovative digital solutions that empower businesses to grow, optimize performance, and make smarter decisions.
-</p>
-</div>
-</section>
-
-<!-- Skills -->
-<section id="skills">
-<!-- <h2 class="section-title">Skills</h2> -->
-<h1 class="section-title">
-Key<span> Skills</span>
-</h1>
-<div class="skills-grid container">
-<div class="skill">HTML5</div>
-<div class="skill">CSS3</div>
-<div class="skill">JavaScript</div>
-<div class="skill">React</div>
-<div class="skill">Bootstrap</div>
-<div class="skill">Python</div>
-<div class="skill">Excel</div>
-<div class="skill">Power BI</div>
-<div class="skill">MySQL</div>
-<div class="skill">PostgreSQL</div>
-<div class="skill">Git</div>
-</div>
-</section>
-
-<!-- Projects -->
-<section id="projects">
-<!-- <h2 class="section-title">Projects</h2> -->
-<h1 class="section-title">
-My<span> Projects</span>
-</h1>
-<div class="projects-grid container">
-
-<div class="project">
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000" alt="">
-<div class="project-content">
-<h3>E-Commerce Website</h3>
-<p>Responsive online shopping platform.ggghjghghjghjghjghjghjghjghjghjgjhghjghjghjghjghjghjghghjghjghjghjghj</p>
-</div>
-<div class="project-view">
-    <a href="#" >See My Work</a>
-</div>
-</div>
-
-<div class="project">
-<img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000" alt="">
-<div class="project-content">
-<h3>Portfolio Website</h3>
-<p>Modern personal portfolio design.</p>
-</div>
-<div class="project-view">
-    <a href="#" >See My Work</a>
-</div>
-</div>
-
-<div class="project">
-<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000" alt="">
-<div class="project-content">
-<h3>Dashboard UI</h3>
-<p>Interactive admin dashboard interface.</p>
-</div>
-<div class="project-view">
-    <a href="#" >See My Work</a>
-</div>
-</div>
-
-</div>
-</section><div style="background-color: #4895e2;">&nbsp;    </div>
-
-<!-- Contact -->
-<section id="experience">
-<h1 class="section-title">
-My<span> Experiences</span>
-</h1>
-
-<div class="contact">
-<p><b>
-Work Experience and Internships:</b></p>
-<p>
-    1. Muble Solutions Pvt Ltd.(PHP Trainee)
-    
-</p>
-</div>
-</section>
-
-
-<!-- CONTACT SECTION -->
-
-<div id="contact" class="contact-wrapper">
-
-<section class="contact-section">
-
-<h1 class="contact-title">
-Contact <span>Me</span>
-</h1>
-
-<div class="contact-grid">
-
-<div class="contact-card">
-<div class="contact-icon">
-<i class="fa-regular fa-envelope"></i>
-</div>
-
-<h3>Email</h3>
-<a href="mailto:iam.vandhanadileep@gmail.com">iam.vandhanadileep@gmail.com</a>
-</div>
-
-<div class="contact-card">
-<div class="contact-icon">
-<i class="fa-brands fa-github"></i>
-</div>
-
-<h3>Github</h3>
-<a href="https://github.com/vandhanadileep-data" target="_blank">github.com/vandhanadileep</a>
-</div>
-
-<div class="contact-card">
-<div class="contact-icon">
-<i class="fa-brands fa-linkedin"></i>
-</div>
-
-<h3>LinkedIn</h3>
-<a href="https://www.linkedin.com/in/vandhanadileep/" target="_blank">linkedin.com/in/vandhana-dileep</a>
-</div>
-
-<div class="contact-card">
-<div class="contact-icon">
-<i class="fa-solid fa-phone"></i>
-</div>
-
-<h3>Call</h3>
-<a href="tel:+919876543210">
-+91 9846722960
-</a>
-</div>
-
-</div>
-
-</section>
-
-</div>
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-<div class="footer-content">
-
-<div class="footer-left">
-<h1>Vandhana Dileep</h1>
-<p>Data Analyst</p>
-</div>
-
-<div class="footer-right">
-<h2>Download Resume</h2>
-
-<a href="assets/resume.pdf"  class="resume-btn">
-Resume
-<i class="fa-solid fa-download"></i>
-</a>
-
-</div>
-
-</div>
-
-<div class="footer-bottom">
-
-<p>
-© 2026 All Rights Reserved
-</p>
-
-<div class="footer-links">
-<a href="#">Terms & Conditions</a>
-<a href="#">Privacy Policy</a>
-</div>
-
-</div>
-
-</footer>
-
-<script>
-// function toggleMenu(){
-// document.getElementById("navLinks").classList.toggle("active");
-// }
-// // Get the button
-// let mybutton = document.getElementById("myBtn");
-
-// When the user scrolls down 20px from the top of the document, show the button
-window.onscroll = function() {scrollFunction()};
-
-function scrollFunction() {
-  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-    mybutton.style.display = "block";
-  } else {
-    mybutton.style.display = "none";
-  }
-}
-
-// When the user clicks on the button, scroll to the top of the document
-function topFunction() {
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
-}
-</script>
-
+    menuBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+  </script>
 </body>
 </html>
