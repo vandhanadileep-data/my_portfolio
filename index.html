@@ -433,18 +433,51 @@
 
   <!-- Project Details Popup -->
   <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-forest/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-    <div class="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl border border-gold/30 bg-ivory p-6 sm:p-8 shadow-2xl">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-gold/30 bg-ivory p-6 sm:p-8 shadow-2xl">
       <button id="project-modal-close" type="button" aria-label="Close project details" class="absolute right-4 top-4 rounded-full p-2 text-forest hover:bg-ivory-dark hover:text-gold transition-colors">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
       </button>
+
       <span id="project-modal-category" class="text-xs font-semibold uppercase tracking-[0.18em] text-gold"></span>
       <h2 id="project-modal-title" class="mt-3 pr-8 font-serif text-2xl sm:text-3xl font-semibold text-forest"></h2>
       <div class="mt-5 h-px bg-gold/40"></div>
-      <h3 class="mt-5 font-semibold text-forest">Project overview</h3>
-      <p id="project-modal-description" class="mt-2 text-sm sm:text-base leading-relaxed text-slate-600"></p>
-      <h3 class="mt-6 font-semibold text-forest">Tools &amp; technologies</h3>
-      <div id="project-modal-tools" class="mt-3 flex flex-wrap gap-2"></div>
-      <p class="mt-6 rounded-xl border border-forest/10 bg-ivory-dark p-4 text-xs sm:text-sm text-slate-600">A public live-demo or repository link can be added here when it is available.</p>
+
+      <!-- Project Details Section -->
+      <section class="mt-5">
+        <h3 class="font-semibold text-forest">Project Details</h3>
+        <p id="project-modal-description" class="mt-2 text-sm sm:text-base leading-relaxed text-slate-600"></p>
+        <ul id="project-modal-highlights" class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside leading-relaxed"></ul>
+
+        <h4 class="mt-5 text-sm font-semibold text-forest">Tools &amp; Technologies</h4>
+        <div id="project-modal-tools" class="mt-2.5 flex flex-wrap gap-2"></div>
+      </section>
+
+      <!-- Live Dashboard Section -->
+      <section class="mt-6 rounded-xl border border-forest/15 bg-ivory-dark p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-semibold text-forest">Live Dashboard</h3>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            Interactive Preview
+          </span>
+        </div>
+        <div id="project-modal-dashboard" class="mt-3"></div>
+      </section>
+
+      <!-- GitHub Link Section -->
+      <div class="mt-6 pt-5 border-t border-forest/10 flex flex-wrap items-center justify-between gap-4">
+        <a id="project-modal-github" href="https://github.com/vandhanadileep-data" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-forest text-ivory text-sm font-medium hover:bg-forest-dark transition-colors shadow-sm">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          View project on GitHub
+        </a>
+        <a id="project-modal-dashboard-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden text-sm font-semibold text-forest hover:text-gold transition-colors underline underline-offset-4">
+          Open full dashboard &rarr;
+        </a>
+      </div>
     </div>
   </div>
 
@@ -532,19 +565,43 @@
         category: 'Database & Analytics',
         title: 'Inventory Management & Stock Analytics System',
         description: 'Maintained and customized a database-driven inventory tracking system to monitor stock levels, movement trends, and order fulfilment. Streamlined stock reporting workflows and resolved data discrepancies to support accurate inventory operations.',
-        tools: ['MySQL', 'SQL', 'Python / PHP', 'Excel']
+        highlights: [
+          'Tracked stock levels, movement trends, and order fulfilment accuracy.',
+          'Streamlined recurring stock reporting using SQL and Excel.',
+          'Identified and resolved relational data discrepancies.'
+        ],
+        tools: ['MySQL', 'SQL', 'Python / PHP', 'Excel'],
+        githubUrl: 'https://github.com/vandhanadileep-data',
+        dashboardUrl: '',
+        dashboardEmbed: ''
       },
       dashboard: {
         category: 'Business Intelligence',
         title: 'Interactive KPI & Business Trends Dashboard',
         description: 'Cleaned, transformed, and validated raw relational datasets to design interactive dashboards tracking key performance indicators (KPIs) and business trends for internal stakeholders.',
-        tools: ['Power BI', 'Tableau', 'Excel', 'SQL']
+        highlights: [
+          'Built dynamic KPI tracking views in Power BI and Tableau.',
+          'Validated raw datasets prior to visualization for high accuracy.',
+          'Delivered stakeholder-ready business trend summaries.'
+        ],
+        tools: ['Power BI', 'Tableau', 'Excel', 'SQL'],
+        githubUrl: 'https://github.com/vandhanadileep-data',
+        dashboardUrl: '',
+        dashboardEmbed: ''
       },
       erp: {
         category: 'Backend & Data Modeling',
         title: 'ERP Data Workflow & Schema Optimization',
         description: 'Customized ERP modules and resolved data-processing bottlenecks across sales, inventory, and accounting workflows while documenting database schemas and module logic for cross-functional teams.',
-        tools: ['Python', 'PostgreSQL', 'Git']
+        highlights: [
+          'Customized Python ERP modules backed by PostgreSQL.',
+          'Resolved processing bottlenecks across sales, inventory, and accounting.',
+          'Documented database schemas and module logic for team handoffs.'
+        ],
+        tools: ['Python', 'PostgreSQL', 'Git'],
+        githubUrl: 'https://github.com/vandhanadileep-data',
+        dashboardUrl: '',
+        dashboardEmbed: ''
       }
     };
 
@@ -552,7 +609,11 @@
     const projectModalTitle = document.getElementById('project-modal-title');
     const projectModalCategory = document.getElementById('project-modal-category');
     const projectModalDescription = document.getElementById('project-modal-description');
+    const projectModalHighlights = document.getElementById('project-modal-highlights');
     const projectModalTools = document.getElementById('project-modal-tools');
+    const projectModalDashboard = document.getElementById('project-modal-dashboard');
+    const projectModalGithub = document.getElementById('project-modal-github');
+    const projectModalDashboardLink = document.getElementById('project-modal-dashboard-link');
     const projectModalClose = document.getElementById('project-modal-close');
     let lastProjectTrigger = null;
 
@@ -568,9 +629,20 @@
         const project = projectDetails[button.dataset.project];
         if (!project) return;
         lastProjectTrigger = button;
+
         projectModalCategory.textContent = project.category;
         projectModalTitle.textContent = project.title;
         projectModalDescription.textContent = project.description;
+
+        // Populate key highlights
+        projectModalHighlights.replaceChildren();
+        (project.highlights || []).forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          projectModalHighlights.appendChild(li);
+        });
+
+        // Populate tools
         projectModalTools.replaceChildren();
         project.tools.forEach(tool => {
           const chip = document.createElement('span');
@@ -578,6 +650,32 @@
           chip.textContent = tool;
           projectModalTools.appendChild(chip);
         });
+
+        // Populate Live Dashboard section
+        projectModalDashboard.replaceChildren();
+        if (project.dashboardEmbed) {
+          const iframe = document.createElement('iframe');
+          iframe.src = project.dashboardEmbed;
+          iframe.title = `${project.title} live dashboard`;
+          iframe.className = 'w-full h-64 sm:h-72 rounded-lg border border-forest/15 bg-ivory';
+          iframe.allowFullscreen = true;
+          projectModalDashboard.appendChild(iframe);
+        } else {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'rounded-lg border border-dashed border-forest/20 bg-ivory p-6 text-center text-xs sm:text-sm text-slate-500';
+          placeholder.textContent = 'Add a Power BI / Tableau embed URL to dashboardEmbed in projectDetails to display the live dashboard here.';
+          projectModalDashboard.appendChild(placeholder);
+        }
+
+        // Update GitHub & external dashboard links
+        projectModalGithub.href = project.githubUrl || 'https://github.com/vandhanadileep-data';
+        if (project.dashboardUrl) {
+          projectModalDashboardLink.href = project.dashboardUrl;
+          projectModalDashboardLink.classList.remove('hidden');
+        } else {
+          projectModalDashboardLink.classList.add('hidden');
+        }
+
         projectModal.classList.remove('hidden');
         projectModal.classList.add('flex');
         document.body.classList.add('overflow-hidden');
@@ -591,15 +689,6 @@
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !projectModal.classList.contains('hidden')) closeProjectModal();
-    });
-
-    menuBtn.addEventListener('click', toggleMenu);
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      });
     });
   </script>
 </body>
